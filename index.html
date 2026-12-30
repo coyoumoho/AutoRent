@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AutoRent Morocco — SaaS Car Rental Platform</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -25,21 +24,17 @@
       }
     }
   </script>
-  <!-- Google Fonts: Inter & Cairo -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
     body { font-family: 'Cairo', 'Inter', sans-serif; }
     .ltr-nums { font-variant-numeric: tabular-nums; }
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #FACC15; }
-    /* A4 Print Styles */
     @media print {
       body * { visibility: hidden; }
       #print-area, #print-area * { visibility: visible; }
@@ -56,15 +51,14 @@
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
-  <!-- A4 Printable Invoice Area (Hidden normally) -->
+  <!-- A4 Printable Invoice Area -->
   <div id="print-area" class="hidden"></div>
 
   <!-- Navbar -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-zinc-950/85 border-b border-zinc-200 dark:border-zinc-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-      <!-- Brand -->
-      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-left group">
-        <div id="nav-logo-box" class="w-10 h-10 rounded-xl bg-brand-500 text-zinc-950 flex items-center justify-center font-extrabold text-xl shadow-md shadow-brand-500/20 group-hover:scale-105 transition">
+      <button onclick="navigate('home')" class="flex items-center gap-2.5 text-start group">
+        <div id="nav-logo-box" class="w-10 h-10 rounded-xl bg-brand-500 text-zinc-950 flex items-center justify-center font-extrabold text-xl shadow-md shadow-brand-500/20 group-hover:scale-105 transition overflow-hidden">
           <i class="fa-solid fa-car-side"></i>
         </div>
         <div class="leading-tight">
@@ -73,7 +67,6 @@
         </div>
       </button>
 
-      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-1 text-sm font-semibold">
         <button onclick="navigate('home')" class="nav-link px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 transition" data-i18n="nav_home">الرئيسية</button>
         <button onclick="navigate('fleet')" class="nav-link px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 transition" data-i18n="nav_fleet">الأسطول</button>
@@ -84,34 +77,28 @@
         </button>
       </nav>
 
-      <!-- Controls -->
       <div class="flex items-center gap-2">
-        <!-- Language Switcher -->
         <select id="lang-select" onchange="setLanguage(this.value)" class="bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg px-2 py-1.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
           <option value="ar">AR</option>
           <option value="fr">FR</option>
           <option value="en">EN</option>
         </select>
 
-        <!-- Theme Toggle -->
         <button onclick="toggleTheme()" class="w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center hover:border-brand-500 transition" title="Theme">
           <i id="theme-icon" class="fa-solid fa-sun text-brand-500"></i>
         </button>
 
-        <!-- Auth / Portal Button -->
         <button id="auth-btn" onclick="openPortalOrAuth()" class="px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 text-zinc-950 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition">
           <i class="fa-solid fa-right-to-bracket"></i>
           <span id="auth-btn-text" data-i18n="nav_login">دخول / بوابة</span>
         </button>
 
-        <!-- Mobile Menu Toggle -->
         <button onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-lg bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center">
           <i class="fa-solid fa-bars"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-3 space-y-1">
       <button onclick="navigate('home');toggleMobileMenu()" class="block w-full text-start px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 font-semibold" data-i18n="nav_home">الرئيسية</button>
       <button onclick="navigate('fleet');toggleMobileMenu()" class="block w-full text-start px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-900 font-semibold" data-i18n="nav_fleet">الأسطول</button>
@@ -144,8 +131,12 @@
       </div>
       <div>
         <h4 class="font-bold mb-3" data-i18n="footer_contact">تواصل معنا</h4>
-        <p class="text-zinc-500 dark:text-zinc-400 ltr-nums mb-2"><i class="fa-brands fa-whatsapp text-green-500 me-2"></i><span id="footer-phone">+212 6 21 86 20 14</span></p>
-        <p class="text-zinc-500 dark:text-zinc-400"><i class="fa-regular fa-envelope text-brand-500 me-2"></i>Touilebabdelmounim74@gmail.com</p>
+        <a id="footer-wa-link" href="https://wa.me/212600000000" target="_blank" class="block text-zinc-500 dark:text-zinc-400 hover:text-green-500 ltr-nums mb-2">
+          <i class="fa-brands fa-whatsapp text-green-500 me-2"></i><span id="footer-phone">+212 6 00 00 00 00</span>
+        </a>
+        <a id="footer-email-link" href="mailto:Touilebabdelmounim74@gmail.com" class="block text-zinc-500 dark:text-zinc-400 hover:text-brand-500">
+          <i class="fa-regular fa-envelope text-brand-500 me-2"></i><span id="footer-email">Touilebabdelmounim74@gmail.com</span>
+        </a>
       </div>
     </div>
     <div class="border-t border-zinc-200 dark:border-zinc-900 py-4 text-center text-xs text-zinc-500 ltr-nums">
@@ -157,12 +148,8 @@
   <div id="modal-container"></div>
 
   <script>
-    // =========================================================
-    // 1. CONSTANTS, FALLBACK SVG & INITIAL DATA
-    // =========================================================
     const STORAGE_KEY = 'autorent_saas_v2_state';
     const SUPER_ADMIN_EMAIL = 'Touilebabdelmounim74@gmail.com';
-    const OWNER_WHATSAPP = '212600000000';
 
     const FALLBACK_CAR_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
@@ -204,13 +191,6 @@
       { id: 'c17', make: 'Mercedes', model: 'Vito 8 Places', category: 'utilitaire', price: 950, deposit: 12000, transmission: 'Auto', fuel: 'Diesel', seats: 8, rating: 4.9, city: 'marrakech', img: 'https://placehold.co/640x360/18181b/facc15?text=Mercedes+Vito' }
     ];
 
-    const ADDONS = [
-      { id: 'gps', price: 40, label: { ar: 'نظام GPS', fr: 'GPS', en: 'GPS Navigation' } },
-      { id: 'child', price: 50, label: { ar: 'مقعد أطفال', fr: 'Siège bébé', en: 'Child Seat' } },
-      { id: 'driver', price: 70, label: { ar: 'سائق إضافي', fr: 'Conducteur supp.', en: 'Extra Driver' } },
-      { id: 'ins', price: 120, label: { ar: 'تغطية شاملة', fr: 'Assurance tous risques', en: 'Full Insurance' } }
-    ];
-
     const FAQS = [
       { q: { ar: 'ما هو العمر الأدنى لكراء سيارة؟', fr: 'Quel est l’âge minimum ?', en: 'What is the minimum age?' }, a: { ar: 'العمر الأدنى هو 21 سنة مع رخصة سياقة صالحة.', fr: 'L’âge minimum est de 21 ans avec permis valide.', en: 'Minimum age is 21 years with a valid driver license.' } },
       { q: { ar: 'هل توجد رسوم عند إرجاع السيارة في مدينة أخرى؟', fr: 'Frais de retour dans une autre ville ?', en: 'Is there a one-way return fee?' }, a: { ar: 'نعم، رسوم اختلاف وكالة الإرجاع هي 150 MAD.', fr: 'Oui, 150 MAD pour un retour dans une autre agence.', en: 'Yes, the one-way return fee is 150 MAD.' } },
@@ -234,7 +214,7 @@
         login_title: 'تسجيل الدخول / إنشاء حساب',
         login_tab: 'دخول', register_tab: 'حساب جديد',
         email: 'البريد الإلكتروني', password: 'كلمة المرور', name: 'الاسم الكامل', agency_name: 'اسم الوكالة',
-        btn_login: 'دخول', btn_register: 'تسجيل وكالة (14 يوم مجاناً)', btn_google: 'المتابعة باستخدام Google',
+        btn_login: 'دخول', btn_register: 'تسجيل وكالة (14 يوم مجاناً)',
         logout: 'تسجيل الخروج'
       },
       fr: {
@@ -252,7 +232,7 @@
         login_title: 'Connexion / Inscription',
         login_tab: 'Connexion', register_tab: 'Inscription',
         email: 'Email', password: 'Mot de passe', name: 'Nom complet', agency_name: 'Nom de l’agence',
-        btn_login: 'Se connecter', btn_register: 'Créer un compte (14j)', btn_google: 'Continuer avec Google',
+        btn_login: 'Se connecter', btn_register: 'Créer un compte (14j)',
         logout: 'Déconnexion'
       },
       en: {
@@ -270,26 +250,27 @@
         login_title: 'Sign In / Register',
         login_tab: 'Sign In', register_tab: 'Register',
         email: 'Email', password: 'Password', name: 'Full Name', agency_name: 'Agency Name',
-        btn_login: 'Sign In', btn_register: 'Create Agency (14-Day Trial)', btn_google: 'Continue with Google',
+        btn_login: 'Sign In', btn_register: 'Create Agency (14-Day Trial)',
         logout: 'Logout'
       }
     };
 
-    // =========================================================
-    // 2. STATE MANAGEMENT (localStorage)
-    // =========================================================
     function defaultState() {
       const now = Date.now();
       return {
         lang: 'ar',
         theme: 'dark',
         route: 'home',
+        portalTab: 'settings',
+        authTab: 'login',
         visits: 124,
         currentUserEmail: null,
         branding: {
           siteName: 'AutoRent',
+          email: SUPER_ADMIN_EMAIL,
           phone: '+212 6 00 00 00 00',
-          logoEmoji: '',
+          waMsg: 'السلام عليكم، بغيت نحجز سيارة من عندكم.',
+          logoImg: '',
           heroImg: 'https://placehold.co/1200x520/18181b/facc15?text=AutoRent+Morocco'
         },
         users: [
@@ -341,29 +322,35 @@
           { id: 'r1', name: 'Amine T.', rating: 5, text: 'خدمة سريعة وسيارة نقية جداً في مطار محمد الخامس.' },
           { id: 'r2', name: 'Sarah L.', rating: 5, text: 'Super expérience à Marrakech, prix transparent en MAD.' }
         ],
+        logs: [],
         filter: { category: 'all', city: 'all', q: '' }
       };
     }
 
     let state = loadState();
+    let draftNewCarImg = '';
+    let draftEditCarImg = '';
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
+        return { ...defaultState(), ...parsed, branding: { ...defaultState().branding, ...(parsed.branding || {}) } };
       } catch (e) {
         return defaultState();
       }
     }
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {
+        showToast('حجم الصورة كبير جداً لـ localStorage، جرب صورة أصغر', 'error');
+      }
     }
-
-    function t(key) {
-      return (I18N[state.lang] && I18N[state.lang][key]) || key;
+    function pushLog(msg) {
+      state.logs = [`[${new Date().toLocaleString('ar-MA')}] ${msg}`, ...(state.logs || [])].slice(0, 80);
+      saveState();
     }
-
+    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || key; }
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
@@ -377,20 +364,13 @@
       container.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
     }
-
     function getCurrentUser() {
       if (!state.currentUserEmail) return null;
       return state.users.find(u => u.email.toLowerCase() === state.currentUserEmail.toLowerCase()) || null;
     }
+    function daysRemaining(trialEnd) { return Math.max(0, Math.ceil((trialEnd - Date.now()) / 86400000)); }
+    function cleanPhone(p) { return (p || '').replace(/\D/g, '') || '212600000000'; }
 
-    function daysRemaining(trialEnd) {
-      const diff = Math.ceil((trialEnd - Date.now()) / 86400000);
-      return Math.max(0, diff);
-    }
-
-    // =========================================================
-    // 3. THEME & LANGUAGE
-    // =========================================================
     function applyThemeAndLang() {
       const html = document.documentElement;
       html.classList.toggle('dark', state.theme === 'dark');
@@ -401,59 +381,38 @@
       const langSel = document.getElementById('lang-select');
       if (langSel) langSel.value = state.lang;
 
-      // Update branding
-      document.getElementById('nav-brand-name').textContent = state.branding.siteName || 'AutoRent';
-      document.getElementById('footer-brand-name').textContent = state.branding.siteName || 'AutoRent';
-      document.getElementById('footer-phone').textContent = state.branding.phone || '+212 6 00 00 00 00';
+      const b = state.branding;
+      const waDigits = cleanPhone(b.phone);
+      const waUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(b.waMsg || '')}`;
+
+      document.getElementById('nav-brand-name').textContent = b.siteName || 'AutoRent';
+      document.getElementById('footer-brand-name').textContent = b.siteName || 'AutoRent';
+      document.getElementById('footer-phone').textContent = b.phone || '+212 6 00 00 00 00';
+      document.getElementById('footer-wa-link').href = waUrl;
+      document.getElementById('footer-email').textContent = b.email || SUPER_ADMIN_EMAIL;
+      document.getElementById('footer-email-link').href = `mailto:${b.email || SUPER_ADMIN_EMAIL}`;
+
       const logoBox = document.getElementById('nav-logo-box');
-      logoBox.innerHTML = state.branding.logoEmoji ? `<span class="text-xl">${state.branding.logoEmoji}</span>` : `<i class="fa-solid fa-car-side"></i>`;
+      logoBox.innerHTML = b.logoImg
+        ? `<img src="${b.logoImg}" alt="Logo" class="w-full h-full object-cover" />`
+        : `<i class="fa-solid fa-car-side"></i>`;
 
-      // Update static i18n text
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        el.textContent = t(el.getAttribute('data-i18n'));
-      });
-
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
       const user = getCurrentUser();
       const authText = document.getElementById('auth-btn-text');
       if (authText) authText.textContent = user ? t('nav_dashboard') : t('nav_login');
     }
 
-    function toggleTheme() {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      saveState();
-      applyThemeAndLang();
-    }
-
-    function setLanguage(lang) {
-      state.lang = lang;
-      saveState();
-      applyThemeAndLang();
-      render();
-    }
-
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
-
-    // =========================================================
-    // 4. ROUTING
-    // =========================================================
-    function navigate(route) {
-      state.route = route;
-      saveState();
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
+    function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); applyThemeAndLang(); }
+    function setLanguage(lang) { state.lang = lang; saveState(); applyThemeAndLang(); render(); }
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+    function navigate(route) { state.route = route; saveState(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function openPortalOrAuth() {
       const user = getCurrentUser();
       if (!user) return navigate('auth');
       return navigate(user.role === 'superadmin' ? 'superadmin' : 'portal');
     }
 
-    // =========================================================
-    // 5. VIEWS RENDERING
-    // =========================================================
     function render() {
       applyThemeAndLang();
       const root = document.getElementById('app-root');
@@ -465,6 +424,47 @@
       else if (state.route === 'superadmin') root.innerHTML = renderSuperAdmin();
       else if (state.route === 'portal') root.innerHTML = renderClientPortal();
       else root.innerHTML = renderHome();
+    }
+
+    function renderCarCard(car) {
+      const cityObj = state.cities.find(c => c.id === car.city);
+      const cityName = cityObj ? cityObj.name[state.lang] : car.city;
+      const isFav = state.favorites.includes(car.id);
+      return `
+        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm hover:border-brand-500 transition flex flex-col">
+          <div class="relative h-44 bg-zinc-900">
+            <img src="${car.img || FALLBACK_CAR_SVG}" onerror="this.src='${FALLBACK_CAR_SVG}'" alt="${car.make} ${car.model}" class="w-full h-full object-cover" />
+            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-lg bg-zinc-950/80 text-brand-400 text-xs font-bold">${t(car.category)}</span>
+            <button onclick="toggleFavorite('${car.id}')" class="absolute top-3 end-3 w-8 h-8 rounded-full bg-zinc-950/75 text-white flex items-center justify-center hover:text-brand-400">
+              <i class="${isFav ? 'fa-solid text-brand-400' : 'fa-regular'} fa-heart"></i>
+            </button>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-extrabold text-base">${car.make} ${car.model}</h3>
+                  <p class="text-xs text-zinc-500"><i class="fa-solid fa-location-dot text-brand-500 me-1"></i>${cityName}</p>
+                </div>
+                <div class="text-end ltr-nums">
+                  <div class="font-extrabold text-lg text-brand-600 dark:text-brand-400">${car.price}</div>
+                  <div class="text-[11px] text-zinc-500">${t('per_day')}</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 mt-3 text-[11px] text-zinc-500 dark:text-zinc-400">
+                <span class="px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800">${car.transmission}</span>
+                <span class="px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800">${car.fuel}</span>
+                <span class="px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800">${car.seats} seats</span>
+                <span class="px-2 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 text-brand-500 font-bold"><i class="fa-solid fa-star"></i> ${car.rating}</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-zinc-200 dark:border-zinc-800 text-xs">
+              <span class="text-zinc-500 ltr-nums">${t('deposit')}: ${car.deposit} MAD</span>
+              <button onclick="openBookingModal('${car.id}')" class="px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 text-zinc-950 font-bold transition">${t('book_now')}</button>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderHome() {
@@ -483,7 +483,7 @@
                 <button onclick="navigate('fleet')" class="px-6 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-zinc-950 font-extrabold transition shadow-lg shadow-brand-500/20">
                   <i class="fa-solid fa-car me-2"></i>${t('cta_browse')}
                 </button>
-                <button onclick="navigate('auth')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-bold transition">
+                <button onclick="state.authTab='register';navigate('auth')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 font-bold transition">
                   <i class="fa-solid fa-store me-2"></i>${t('cta_agency')}
                 </button>
               </div>
@@ -493,7 +493,7 @@
                 <div><span class="font-extrabold text-brand-400 text-lg">14</span> يوم مجاناً</div>
               </div>
             </div>
-            <!-- Quick Booking Card -->
+
             <div class="bg-white/95 dark:bg-zinc-900/95 text-zinc-900 dark:text-zinc-100 rounded-2xl p-6 shadow-2xl border border-zinc-200 dark:border-zinc-800">
               <h3 class="font-extrabold text-lg mb-4 flex items-center gap-2">
                 <i class="fa-solid fa-calendar-check text-brand-500"></i>
@@ -526,28 +526,22 @@
           </div>
         </section>
 
-        <!-- Featured Cars -->
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div class="flex items-center justify-between mb-6">
-            <h2 class="text-2xl font-extrabold">${state.lang === 'ar' ? 'سيارات مميزة' : state.lang === 'fr' ? 'Véhicules populaires' : 'Featured Fleet'}</h2>
+            <h2 class="text-2xl font-extrabold">${state.lang === 'ar' ? 'سيارات مميزة' : 'Featured Fleet'}</h2>
             <button onclick="navigate('fleet')" class="text-sm font-bold text-brand-600 dark:text-brand-400 hover:underline">${t('cta_browse')} →</button>
           </div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${featured.map(renderCarCard).join('')}
-          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">${featured.map(renderCarCard).join('')}</div>
         </section>
 
-        <!-- Reviews -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
-          <h2 class="text-2xl font-extrabold mb-6">${state.lang === 'ar' ? 'آراء الزبناء' : state.lang === 'fr' ? 'Avis clients' : 'Customer Reviews'}</h2>
-          <div class="grid md:grid-cols-2 gap-4">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+          <h2 class="text-2xl font-extrabold mb-6">${state.lang === 'ar' ? 'آراء الزبناء' : 'Customer Reviews'}</h2>
+          <div class="grid md:grid-cols-2 gap-6">
             ${state.reviews.map(r => `
-              <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="font-bold">${r.name}</span>
-                  <span class="text-brand-500 text-sm">${'★'.repeat(r.rating)}</span>
-                </div>
-                <p class="text-sm text-zinc-600 dark:text-zinc-400">${r.text}</p>
+              <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5">
+                <div class="text-brand-500 text-sm mb-2">${'★'.repeat(r.rating)}</div>
+                <div class="font-bold">${r.name}</div>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">${r.text}</p>
               </div>
             `).join('')}
           </div>
@@ -555,85 +549,35 @@
       `;
     }
 
-    function handleQuickSearch(e) {
-      e.preventDefault();
-      state.filter.city = document.getElementById('qb-city').value;
-      state.filter.category = document.getElementById('qb-cat').value;
-      navigate('fleet');
-    }
-
-    function renderCarCard(car) {
-      const isFav = state.favorites.includes(car.id);
-      const cityObj = state.cities.find(c => c.id === car.city);
-      return `
-        <div class="rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-brand-500 transition flex flex-col shadow-sm">
-          <div class="relative aspect-video bg-zinc-950 overflow-hidden">
-            <img src="${car.img}" onerror="this.src='${FALLBACK_CAR_SVG}'" alt="${car.make} ${car.model}" class="w-full h-full object-cover" />
-            <span class="absolute top-3 start-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-zinc-950/80 text-brand-400 border border-brand-500/30">${t(car.category)}</span>
-            <button onclick="toggleFav('${car.id}')" class="absolute top-3 end-3 w-8 h-8 rounded-full bg-zinc-950/75 text-white flex items-center justify-center hover:text-red-500 transition">
-              <i class="${isFav ? 'fa-solid text-red-500' : 'fa-regular'} fa-heart text-xs"></i>
-            </button>
-          </div>
-          <div class="p-4 flex-1 flex flex-col gap-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <h3 class="font-extrabold text-base">${car.make} ${car.model}</h3>
-                <p class="text-xs text-zinc-500 dark:text-zinc-400"><i class="fa-solid fa-location-dot text-brand-500 me-1"></i>${cityObj ? cityObj.name[state.lang] : car.city}</p>
-              </div>
-              <div class="text-end ltr-nums">
-                <div class="font-extrabold text-brand-600 dark:text-brand-400 text-lg">${car.price}</div>
-                <div class="text-[11px] text-zinc-500">${t('per_day')}</div>
-              </div>
-            </div>
-            <div class="flex flex-wrap gap-2 text-[11px] text-zinc-600 dark:text-zinc-300 ltr-nums">
-              <span class="px-2 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800"><i class="fa-solid fa-gear me-1"></i>${car.transmission}</span>
-              <span class="px-2 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800"><i class="fa-solid fa-gas-pump me-1"></i>${car.fuel}</span>
-              <span class="px-2 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800"><i class="fa-solid fa-users me-1"></i>${car.seats}</span>
-              <span class="px-2 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800"><i class="fa-solid fa-star text-brand-500 me-1"></i>${car.rating}</span>
-            </div>
-            <div class="mt-auto pt-2 flex items-center justify-between text-xs text-zinc-500 border-t border-zinc-100 dark:border-zinc-800 ltr-nums">
-              <span>${t('deposit')}: <b>${car.deposit} MAD</b></span>
-              <button onclick="openBookingModal('${car.id}')" class="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-400 text-zinc-950 font-extrabold transition">${t('book_now')}</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function toggleFav(id) {
-      if (state.favorites.includes(id)) state.favorites = state.favorites.filter(x => x !== id);
-      else state.favorites.push(id);
-      saveState();
-      render();
-    }
-
     function renderFleet() {
-      const f = state.filter;
-      const list = state.cars.filter(c => {
-        if (f.category !== 'all' && c.category !== f.category) return false;
-        if (f.city !== 'all' && c.city !== f.city) return false;
-        if (f.q && !(`${c.make} ${c.model}`.toLowerCase().includes(f.q.toLowerCase()))) return false;
-        return true;
+      const filtered = state.cars.filter(c => {
+        const matchCat = state.filter.category === 'all' || c.category === state.filter.category;
+        const matchCity = state.filter.city === 'all' || c.city === state.filter.city;
+        const q = (state.filter.q || '').toLowerCase();
+        const matchQ = !q || `${c.make} ${c.model}`.toLowerCase().includes(q);
+        return matchCat && matchCity && matchQ;
       });
+      const cats = ['all', 'economique', 'suv', 'berline', 'luxe', 'utilitaire'];
       return `
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <h1 class="text-3xl font-extrabold">${t('nav_fleet')} <span class="text-brand-500 ltr-nums">(${list.length})</span></h1>
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <h1 class="text-3xl font-extrabold">${t('nav_fleet')} (${filtered.length})</h1>
             <div class="flex flex-wrap gap-2">
-              <input value="${f.q}" oninput="state.filter.q=this.value;render()" placeholder="${t('search_placeholder')}" class="px-3 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
-              <select onchange="state.filter.category=this.value;render()" class="px-3 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm font-semibold">
-                <option value="all" ${f.category==='all'?'selected':''}>${t('all_cats')}</option>
-                ${['economique','suv','berline','luxe','utilitaire'].map(k => `<option value="${k}" ${f.category===k?'selected':''}>${t(k)}</option>`).join('')}
-              </select>
+              <input type="text" value="${state.filter.q}" oninput="state.filter.q=this.value;render()" placeholder="${t('search_placeholder')}" class="px-3.5 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm" />
               <select onchange="state.filter.city=this.value;render()" class="px-3 py-2 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-sm font-semibold">
-                <option value="all" ${f.city==='all'?'selected':''}>${t('all_cats')}</option>
-                ${state.cities.map(c => `<option value="${c.id}" ${f.city===c.id?'selected':''}>${c.name[state.lang]}</option>`).join('')}
+                <option value="all">${t('all_cats')}</option>
+                ${state.cities.map(c => `<option value="${c.id}" ${state.filter.city===c.id?'selected':''}>${c.name[state.lang]}</option>`).join('')}
               </select>
             </div>
           </div>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            ${list.length ? list.map(renderCarCard).join('') : `<div class="col-span-full text-center py-12 text-zinc-500">No cars found.</div>`}
+          <div class="flex flex-wrap gap-2 mb-8">
+            ${cats.map(cat => `
+              <button onclick="state.filter.category='${cat}';render()" class="px-4 py-2 rounded-xl text-sm font-bold border transition ${state.filter.category===cat ? 'bg-brand-500 text-zinc-950 border-brand-500' : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800'}">
+                ${cat === 'all' ? t('all_cats') : t(cat)}
+              </button>
+            `).join('')}
           </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">${filtered.map(renderCarCard).join('')}</div>
         </section>
       `;
     }
@@ -642,20 +586,19 @@
       return `
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <h1 class="text-3xl font-extrabold mb-6">${t('nav_cities')}</h1>
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            ${state.cities.map(c => {
-              const count = state.cars.filter(x => x.city === c.id).length;
-              return `
-                <div class="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-brand-500 transition">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${state.cities.map(c => `
+              <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 flex flex-col justify-between gap-4">
+                <div>
                   <div class="flex items-center justify-between mb-2">
-                    <h3 class="text-xl font-extrabold">${c.name[state.lang]}</h3>
-                    <span class="px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-600 dark:text-brand-400 text-xs font-bold ltr-nums">${c.airport}</span>
+                    <h3 class="font-extrabold text-xl">${c.name[state.lang]}</h3>
+                    <span class="px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-500 text-xs font-bold ltr-nums">${c.airport}</span>
                   </div>
-                  <p class="text-sm text-zinc-500 mb-4">${c.address}</p>
-                  <button onclick="state.filter.city='${c.id}';navigate('fleet')" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline ltr-nums">${count} سيارات متوفرة →</button>
+                  <p class="text-sm text-zinc-500">${c.address}</p>
                 </div>
-              `;
-            }).join('')}
+                <button onclick="state.filter.city='${c.id}';navigate('fleet')" class="w-full py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 hover:bg-brand-500 hover:text-zinc-950 font-bold text-sm transition">${t('cta_browse')}</button>
+              </div>
+            `).join('')}
           </div>
         </section>
       `;
@@ -665,532 +608,670 @@
       return `
         <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-4">
           <h1 class="text-3xl font-extrabold mb-6">${t('nav_faq')}</h1>
-          ${FAQS.map(f => `
-            <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
-              <h3 class="font-bold text-base mb-1">${f.q[state.lang]}</h3>
-              <p class="text-sm text-zinc-600 dark:text-zinc-400">${f.a[state.lang]}</p>
+          ${FAQS.map(item => `
+            <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-5">
+              <h3 class="font-bold text-base mb-2 text-brand-600 dark:text-brand-400">${item.q[state.lang]}</h3>
+              <p class="text-sm text-zinc-600 dark:text-zinc-300">${item.a[state.lang]}</p>
             </div>
           `).join('')}
         </section>
       `;
     }
 
-    // =========================================================
-    // 6. AUTHENTICATION (UNIFIED PORTAL)
-    // =========================================================
-    let authMode = 'login';
     function renderAuth() {
+      const isReg = state.authTab === 'register';
       return `
-        <section class="max-w-md mx-auto px-4 py-12">
-          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl p-6 sm:p-8 shadow-xl">
-            <h1 class="text-2xl font-extrabold text-center mb-6">${t('login_title')}</h1>
-            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-950 mb-6">
-              <button onclick="authMode='login';render()" class="py-2 rounded-lg text-sm font-bold transition ${authMode==='login'?'bg-brand-500 text-zinc-950':'text-zinc-500'}">${t('login_tab')}</button>
-              <button onclick="authMode='register';render()" class="py-2 rounded-lg text-sm font-bold transition ${authMode==='register'?'bg-brand-500 text-zinc-950':'text-zinc-500'}">${t('register_tab')}</button>
+        <section class="max-w-md mx-auto px-4 py-14">
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 shadow-xl">
+            <h1 class="text-2xl font-extrabold mb-4">${t('login_title')}</h1>
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-950 mb-5">
+              <button onclick="state.authTab='login';render()" class="py-2 rounded-lg text-sm font-bold ${!isReg ? 'bg-brand-500 text-zinc-950' : ''}">${t('login_tab')}</button>
+              <button onclick="state.authTab='register';render()" class="py-2 rounded-lg text-sm font-bold ${isReg ? 'bg-brand-500 text-zinc-950' : ''}">${t('register_tab')}</button>
             </div>
-
-            ${authMode === 'login' ? `
-              <form onsubmit="handleLogin(event)" class="space-y-4">
-                <div>
-                  <label class="text-xs font-bold text-zinc-500">${t('email')}</label>
-                  <input id="login-email" type="email" required class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" placeholder="name@email.com" />
-                </div>
-                <div>
-                  <label class="text-xs font-bold text-zinc-500">${t('password')}</label>
-                  <input id="login-pass" type="password" required class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" placeholder="•••••" />
-                </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-zinc-950 font-extrabold transition">${t('btn_login')}</button>
-              </form>
-              <div class="mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-500 space-y-1 ltr-nums">
-                <p><b>Super Admin Demo:</b> ${SUPER_ADMIN_EMAIL} / <code>12345</code></p>
-                <p><b>Agency Demo:</b> agency@autorent.ma / <code>12345</code></p>
-              </div>
-            ` : `
-              <form onsubmit="handleRegister(event)" class="space-y-3">
+            <form onsubmit="${isReg ? 'handleRegister(event)' : 'handleLogin(event)'}" class="space-y-3">
+              ${isReg ? `
                 <div>
                   <label class="text-xs font-bold text-zinc-500">${t('name')}</label>
-                  <input id="reg-name" type="text" required class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+                  <input id="auth-name" required class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
                 </div>
                 <div>
                   <label class="text-xs font-bold text-zinc-500">${t('agency_name')}</label>
-                  <input id="reg-agency" type="text" required class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+                  <input id="auth-agency" required class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
                 </div>
-                <div>
-                  <label class="text-xs font-bold text-zinc-500">${t('email')}</label>
-                  <input id="reg-email" type="email" required class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
-                </div>
-                <div>
-                  <label class="text-xs font-bold text-zinc-500">${t('password')}</label>
-                  <input id="reg-pass" type="password" required minlength="4" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
-                </div>
-                <button type="submit" class="w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-zinc-950 font-extrabold transition">${t('btn_register')}</button>
-              </form>
-            `}
-
-            <div class="my-4 flex items-center gap-3 text-xs text-zinc-400"><div class="flex-1 h-px bg-zinc-200 dark:bg-zinc-800"></div>OR<div class="flex-1 h-px bg-zinc-200 dark:bg-zinc-800"></div></div>
-            <button onclick="handleGoogleOAuth()" class="w-full py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 font-bold text-sm flex items-center justify-center gap-2 transition">
-              <i class="fa-brands fa-google text-red-500"></i>${t('btn_google')}
-            </button>
+              ` : ''}
+              <div>
+                <label class="text-xs font-bold text-zinc-500">${t('email')}</label>
+                <input id="auth-email" type="email" required placeholder="agency@autorent.ma" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-zinc-500">${t('password')}</label>
+                <input id="auth-pass" type="password" required placeholder="••••••" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-zinc-950 font-extrabold transition">
+                ${isReg ? t('btn_register') : t('btn_login')}
+              </button>
+            </form>
+            <div class="mt-4 text-xs text-zinc-500 bg-zinc-100 dark:bg-zinc-950 p-3 rounded-xl ltr-nums">
+              <div>Demo Agency: <b>agency@autorent.ma</b> / <b>12345</b></div>
+              <div>Super Admin: <b>${SUPER_ADMIN_EMAIL}</b> / <b>12345</b></div>
+            </div>
           </div>
         </section>
       `;
     }
 
-    function handleLogin(e) {
-      e.preventDefault();
-      const email = document.getElementById('login-email').value.trim();
-      const pass = document.getElementById('login-pass').value;
-      const user = state.users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === pass);
-      if (!user) return showToast('بيانات الدخول غير صحيحة', 'error');
-      state.currentUserEmail = user.email;
-      saveState();
-      showToast(`مرحباً ${user.name}`);
-      navigate(user.role === 'superadmin' ? 'superadmin' : 'portal');
-    }
-
-    function handleRegister(e) {
-      e.preventDefault();
-      const email = document.getElementById('reg-email').value.trim();
-      if (state.users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
-        return showToast('هذا البريد مسجل مسبقاً', 'error');
-      }
-      const newUser = {
-        id: 'u-' + Date.now(),
-        email,
-        password: document.getElementById('reg-pass').value,
-        name: document.getElementById('reg-name').value.trim(),
-        agencyName: document.getElementById('reg-agency').value.trim(),
-        role: 'client',
-        status: 'pending',
-        verified: false,
-        trialEnd: Date.now() + 14 * 86400000
-      };
-      state.users.push(newUser);
-      state.currentUserEmail = newUser.email;
-      saveState();
-      showToast('تم إرسال رابط التفعيل إلى بريدك (محاكاة). يمكن للسوبر أدمن تفعيلك بنقرة واحدة.', 'info');
-      navigate('portal');
-    }
-
-    function handleGoogleOAuth() {
-      const email = `google.agency.${Math.floor(Math.random()*900+100)}@gmail.com`;
-      const newUser = {
-        id: 'g-' + Date.now(),
-        email,
-        password: 'oauth',
-        name: 'Google Agency',
-        agencyName: 'My Google Agency',
-        role: 'client',
-        status: 'trial',
-        verified: true,
-        trialEnd: Date.now() + 14 * 86400000
-      };
-      state.users.push(newUser);
-      state.currentUserEmail = newUser.email;
-      saveState();
-      showToast('تم تسجيل الدخول عبر Google بنجاح (فترة تجريبية 14 يوم)');
-      navigate('portal');
-    }
-
-    function logout() {
-      state.currentUserEmail = null;
-      saveState();
-      showToast('تم تسجيل الخروج');
-      navigate('home');
-    }
-
-    // =========================================================
-    // 7. SUPER ADMIN DASHBOARD
-    // =========================================================
-    function renderSuperAdmin() {
+    function renderClientPortal() {
       const user = getCurrentUser();
-      if (!user || user.role !== 'superadmin') {
-        navigate('auth');
-        return '';
-      }
-      const tenants = state.users.filter(u => u.role !== 'superadmin');
-      const activeTrials = tenants.filter(u => u.status === 'trial').length;
-      const suspended = tenants.filter(u => u.status === 'suspended').length;
+      if (!user) return renderAuth();
+      const rem = daysRemaining(user.trialEnd);
+      const tab = state.portalTab || 'settings';
+      const b = state.branding;
+      const waPreviewLink = `https://wa.me/${cleanPhone(b.phone)}?text=${encodeURIComponent(b.waMsg || '')}`;
 
       return `
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-          <div class="flex flex-wrap items-center justify-between gap-4">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span class="text-xs font-bold uppercase text-brand-500">Super Admin HQ</span>
-              <h1 class="text-2xl sm:text-3xl font-extrabold">لوحة تحكم السوبر أدمن</h1>
+              <h1 class="text-2xl font-extrabold">${user.agencyName || user.name}</h1>
+              <p class="text-xs text-zinc-500 ltr-nums">${user.email} • Trial: <b class="text-brand-500">${rem} days</b></p>
             </div>
-            <button onclick="logout()" class="px-4 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-800 font-bold text-sm hover:bg-red-500 hover:text-white transition">${t('logout')}</button>
+            <button onclick="logout()" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-sm">${t('logout')}</button>
           </div>
 
-          <!-- KPIs -->
-          <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 ltr-nums">
-            <div class="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"><div class="text-xs text-zinc-500">الوكالات</div><div class="text-2xl font-extrabold">${tenants.length}</div></div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"><div class="text-xs text-zinc-500">تجريبية نشطة</div><div class="text-2xl font-extrabold text-brand-500">${activeTrials}</div></div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"><div class="text-xs text-zinc-500">موقوفة</div><div class="text-2xl font-extrabold text-red-500">${suspended}</div></div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"><div class="text-xs text-zinc-500">الأسطول</div><div class="text-2xl font-extrabold">${state.cars.length}</div></div>
-            <div class="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"><div class="text-xs text-zinc-500">الحجوزات</div><div class="text-2xl font-extrabold text-green-500">${state.bookings.length}</div></div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="state.portalTab='settings';render()" class="px-4 py-2 rounded-xl text-sm font-bold ${tab==='settings'?'bg-brand-500 text-zinc-950':'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800'}">إعدادات الوكالة والتواصل</button>
+            <button onclick="state.portalTab='fleet';render()" class="px-4 py-2 rounded-xl text-sm font-bold ${tab==='fleet'?'bg-brand-500 text-zinc-950':'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800'}">إدارة الأسطول (${state.cars.length})</button>
+            <button onclick="state.portalTab='bookings';render()" class="px-4 py-2 rounded-xl text-sm font-bold ${tab==='bookings'?'bg-brand-500 text-zinc-950':'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800'}">الحجوزات (${state.bookings.length})</button>
           </div>
 
-          <!-- Tenants Table -->
-          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
-            <div class="p-5 border-b border-zinc-200 dark:border-zinc-800 font-extrabold">إدارة الحسابات والوكالات</div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm">
-                <thead class="bg-zinc-100 dark:bg-zinc-950 text-xs text-zinc-500">
-                  <tr>
-                    <th class="p-3 text-start">الوكالة / الاسم</th>
-                    <th class="p-3 text-start">البريد</th>
-                    <th class="p-3 text-start">الحالة</th>
-                    <th class="p-3 text-start">الأيام المتبقية</th>
-                    <th class="p-3 text-start">إجراءات</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
-                  ${tenants.map(u => `
+          ${tab === 'settings' ? `
+            <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 space-y-4">
+              <h2 class="text-lg font-extrabold">إعدادات الوكالة والتواصل (Gmail + WhatsApp + اللوغو)</h2>
+              <form onsubmit="saveAgencySettings(event)" class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs font-bold text-zinc-500">اسم الوكالة</label>
+                  <input id="set-name" required value="${b.siteName || ''}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-zinc-500">بريد التواصل (Gmail / Contact Us)</label>
+                  <input id="set-email" type="email" required value="${b.email || ''}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-zinc-500">رقم الواتساب (مع رمز الدولة)</label>
+                  <input id="set-phone" required value="${b.phone || ''}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm ltr-nums" />
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-zinc-500">شعار الوكالة / اللوغو (تجريبي)</label>
+                  <input id="set-logo-file" type="file" accept="image/*" onchange="handleLogoUpload(event)" class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="text-xs font-bold text-zinc-500">رسالة ترحيبية للواتساب</label>
+                  <input id="set-wa-msg" value="${b.waMsg || ''}" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+                </div>
+                <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <div class="flex items-center gap-3">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-zinc-950 font-extrabold text-sm">حفظ الإعدادات</button>
+                    <a href="${waPreviewLink}" target="_blank" class="px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-white font-bold text-sm">
+                      <i class="fa-brands fa-whatsapp me-1"></i>اختبار رابط واتساب
+                    </a>
+                  </div>
+                  ${b.logoImg ? `<img src="${b.logoImg}" alt="Logo" class="h-10 rounded-lg border border-zinc-700" />` : ''}
+                </div>
+              </form>
+            </div>
+          ` : ''}
+
+          ${tab === 'fleet' ? `
+            <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 space-y-6">
+              <div>
+                <h2 class="text-lg font-extrabold mb-3">إضافة سيارة جديدة (مع رفع صورة وجميع التفاصيل)</h2>
+                <form onsubmit="addCar(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  <input id="car-make" required placeholder="الماركة (مثال: Dacia)" class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+                  <input id="car-model" required placeholder="الموديل (مثال: Logan)" class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+                  <select id="car-cat" class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm">
+                    <option value="economique">اقتصادية</option>
+                    <option value="suv">SUV</option>
+                    <option value="berline">برلين</option>
+                    <option value="luxe">فاخرة</option>
+                    <option value="utilitaire">نفعية</option>
+                  </select>
+                  <select id="car-city" class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm">
+                    ${state.cities.map(c => `<option value="${c.id}">${c.name.ar}</option>`).join('')}
+                  </select>
+                  <input id="car-price" type="number" required placeholder="الثمن / يوم (MAD)" class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm ltr-nums" />
+                  <input id="car-deposit" type="number" value="4500" required placeholder="الضمان (MAD)" class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm ltr-nums" />
+                  <select id="car-trans" class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm">
+                    <option value="Manual">Manual</option>
+                    <option value="Auto">Auto</option>
+                  </select>
+                  <select id="car-fuel" class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm">
+                    <option value="Diesel">Diesel</option>
+                    <option value="Petrol">Petrol</option>
+                    <option value="Hybrid">Hybrid</option>
+                  </select>
+                  <input id="car-seats" type="number" min="1" max="12" value="5" placeholder="المقاعد" class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm ltr-nums" />
+                  <input id="car-rating" type="number" step="0.1" min="1" max="5" value="4.8" placeholder="التقييم" class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm ltr-nums" />
+                  <input id="car-img-url" placeholder="رابط صورة (اختياري)" class="px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+                  <input id="car-img-file" type="file" accept="image/*" onchange="handleNewCarPhoto(event)" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs" />
+                  <div class="sm:col-span-2 lg:col-span-4 flex items-center justify-between gap-3 pt-1">
+                    <div id="new-car-preview" class="flex items-center gap-2 text-xs text-zinc-500">
+                      ${draftNewCarImg ? `<img src="${draftNewCarImg}" class="h-12 w-20 object-cover rounded-lg border border-zinc-700" /><span>صورة مرفوعة جاهزة</span>` : 'لم يتم رفع صورة بعد'}
+                    </div>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-zinc-950 font-extrabold text-sm">+ إضافة السيارة</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="overflow-x-auto border-t border-zinc-200 dark:border-zinc-800 pt-5">
+                <table class="w-full text-sm">
+                  <thead class="text-zinc-500 border-b border-zinc-200 dark:border-zinc-800">
                     <tr>
-                      <td class="p-3 font-bold">${u.agencyName}<div class="text-xs font-normal text-zinc-500">${u.name}</div></td>
-                      <td class="p-3 ltr-nums">${u.email}</td>
-                      <td class="p-3">
-                        <span class="px-2.5 py-1 rounded-full text-xs font-bold ${
-                          u.status==='active'?'bg-green-500/15 text-green-500':
-                          u.status==='trial'?'bg-brand-500/15 text-brand-500':
-                          u.status==='suspended'?'bg-red-500/15 text-red-500':'bg-zinc-500/15 text-zinc-400'
-                        }">${u.status}</span>
-                      </td>
-                      <td class="p-3 ltr-nums font-bold">${daysRemaining(u.trialEnd)} يوم</td>
-                      <td class="p-3 flex flex-wrap gap-1.5">
-                        <button onclick="adminAction('${u.id}','verify')" class="px-2.5 py-1 rounded-lg bg-green-600 text-white text-xs font-bold">تفعيل</button>
-                        <button onclick="adminAction('${u.id}','suspend')" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white text-xs font-bold">${u.status==='suspended'?'إلغاء الإيقاف':'إيقاف'}</button>
-                        <button onclick="adminAction('${u.id}','extend')" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold">+14 يوم</button>
-                        <button onclick="adminAction('${u.id}','delete')" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-bold">حذف</button>
-                      </td>
+                      <th class="py-2.5 text-start">الصورة</th>
+                      <th class="py-2.5 text-start">السيارة</th>
+                      <th class="py-2.5 text-start">الفئة / المدينة</th>
+                      <th class="py-2.5 text-start">المواصفات</th>
+                      <th class="py-2.5 text-start">الثمن / الضمان</th>
+                      <th class="py-2.5 text-end">إجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${state.cars.map(c => `
+                      <tr class="border-b border-zinc-100 dark:border-zinc-800/60">
+                        <td class="py-2.5">
+                          <img src="${c.img || FALLBACK_CAR_SVG}" onerror="this.src='${FALLBACK_CAR_SVG}'" class="w-16 h-11 object-cover rounded-lg border border-zinc-700" />
+                        </td>
+                        <td class="py-2.5 font-extrabold">${c.make} ${c.model}</td>
+                        <td class="py-2.5 text-xs">${t(c.category)} • ${c.city}</td>
+                        <td class="py-2.5 text-xs text-zinc-500 ltr-nums">${c.transmission} • ${c.fuel} • ${c.seats}p • ★${c.rating}</td>
+                        <td class="py-2.5 text-xs ltr-nums"><b>${c.price}</b> MAD <span class="text-zinc-500">(${c.deposit})</span></td>
+                        <td class="py-2.5 text-end space-x-1 space-x-reverse">
+                          <button onclick="openEditCarModal('${c.id}')" class="px-3 py-1 rounded-lg bg-brand-500 text-zinc-950 font-bold text-xs">تعديل</button>
+                          <button onclick="deleteCar('${c.id}')" class="px-3 py-1 rounded-lg bg-red-600 text-white font-bold text-xs">حذف</button>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ` : ''}
+
+          ${tab === 'bookings' ? `
+            <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="text-zinc-500 border-b border-zinc-200 dark:border-zinc-800">
+                  <tr><th class="py-2 text-start">ID</th><th class="py-2 text-start">الزبون</th><th class="py-2 text-start">السيارة</th><th class="py-2 text-start">المجموع</th><th class="py-2 text-end">طباعة</th></tr>
+                </thead>
+                <tbody>
+                  ${state.bookings.map(bk => `
+                    <tr class="border-b border-zinc-100 dark:border-zinc-800/60">
+                      <td class="py-2.5 ltr-nums font-bold">${bk.id}</td>
+                      <td class="py-2.5">${bk.customerName}</td>
+                      <td class="py-2.5">${bk.carLabel}</td>
+                      <td class="py-2.5 ltr-nums">${bk.total} MAD</td>
+                      <td class="py-2.5 text-end"><button onclick="printInvoice('${bk.id}')" class="px-3 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-xs font-bold">A4</button></td>
                     </tr>
                   `).join('')}
                 </tbody>
               </table>
             </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    function renderSuperAdmin() {
+      const user = getCurrentUser();
+      if (!user || user.role !== 'superadmin') return renderAuth();
+      const clients = state.users.filter(u => u.role !== 'superadmin');
+
+      return `
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h1 class="text-2xl font-extrabold">Super Admin HQ</h1>
+              <p class="text-xs text-zinc-500 ltr-nums">Accounts: ${clients.length} • Bookings: ${state.bookings.length}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="navigate('home')" class="px-4 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 font-bold text-sm">عرض الموقع</button>
+              <button onclick="logout()" class="px-4 py-2 rounded-xl bg-red-600 text-white font-bold text-sm">${t('logout')}</button>
+            </div>
           </div>
 
-          <!-- Change Super Admin Password -->
-          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 max-w-md">
-            <h3 class="font-extrabold mb-3">تغيير كلمة مرور السوبر أدمن</h3>
-            <form onsubmit="changeAdminPassword(event)" class="flex gap-2">
-              <input id="new-admin-pass" type="password" required minlength="4" placeholder="كلمة مرور جديدة" class="flex-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
-              <button type="submit" class="px-4 py-2 rounded-xl bg-brand-500 text-zinc-950 font-bold text-sm">حفظ</button>
-            </form>
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 overflow-x-auto">
+            <h2 class="font-bold mb-4">الحسابات والوكالات</h2>
+            <table class="w-full text-sm">
+              <thead class="text-zinc-500 border-b border-zinc-200 dark:border-zinc-800">
+                <tr>
+                  <th class="py-3 text-start">الوكالة</th>
+                  <th class="py-3 text-start">الإيميل</th>
+                  <th class="py-3 text-center">الحالة</th>
+                  <th class="py-3 text-center">المتبقي</th>
+                  <th class="py-3 text-end">التحكم</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${clients.length ? clients.map(u => {
+                  const statusClass = u.status === 'active'
+                    ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                    : u.status === 'suspended'
+                      ? 'bg-red-500/20 text-red-400 border border-red-500/30'
+                      : 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30';
+                  return `
+                    <tr class="border-b border-zinc-100 dark:border-zinc-800/60 hover:bg-zinc-50 dark:hover:bg-zinc-800/40 transition">
+                      <td class="py-3">
+                        <div class="font-extrabold text-zinc-900 dark:text-white">${u.agencyName || 'Agency'}</div>
+                        <div class="text-xs text-zinc-500">${u.name || ''}</div>
+                      </td>
+                      <td class="py-3 ltr-nums text-zinc-600 dark:text-zinc-300">${u.email}</td>
+                      <td class="py-3 text-center">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold ${statusClass}">${u.status || 'trial'}</span>
+                      </td>
+                      <td class="py-3 text-center font-bold ltr-nums">${daysRemaining(u.trialEnd)} يوم</td>
+                      <td class="py-3">
+                        <div class="flex items-center justify-end gap-1.5 flex-wrap">
+                          <button onclick="adminSetStatus('${u.id}', 'active')" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">تفعيل</button>
+                          <button onclick="adminSetStatus('${u.id}', 'suspended')" class="px-3 py-1 rounded-lg bg-orange-500 hover:bg-orange-400 text-white text-xs font-bold transition">إيقاف</button>
+                          <button onclick="adminExtendTrial('${u.id}', 14)" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold ltr-nums transition">+14 يوم</button>
+                          <button onclick="adminDeleteUser('${u.id}')" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">حذف</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('') : `
+                  <tr><td colspan="5" class="py-6 text-center text-zinc-500">لا توجد وكالات مسجلة بعد.</td></tr>
+                `}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6">
+            <h2 class="font-bold mb-3">سجل النشاط</h2>
+            <pre class="text-xs bg-zinc-100 dark:bg-zinc-950 p-4 rounded-xl overflow-x-auto ltr-nums">${(state.logs || []).join('\n') || 'لا توجد سجلات بعد.'}</pre>
           </div>
         </section>
       `;
     }
 
-    function adminAction(id, action) {
-      const idx = state.users.findIndex(u => u.id === id);
-      if (idx === -1) return;
-      if (action === 'verify') { state.users[idx].verified = true; state.users[idx].status = 'active'; showToast('تم تفعيل الحساب'); }
-      else if (action === 'suspend') { state.users[idx].status = state.users[idx].status === 'suspended' ? 'trial' : 'suspended'; showToast('تم تحديث حالة الحساب'); }
-      else if (action === 'extend') { state.users[idx].trialEnd = Math.max(Date.now(), state.users[idx].trialEnd) + 14 * 86400000; showToast('تم تمديد الفترة بـ 14 يوم'); }
-      else if (action === 'delete') { state.users.splice(idx, 1); showToast('تم حذف الحساب', 'info'); }
+    function adminSetStatus(userId, status) {
+      const u = state.users.find(x => x.id === userId);
+      if (!u) return;
+      u.status = status;
+      pushLog(`Super Admin: تغيير حالة ${u.email} إلى ${status}`);
+      saveState();
+      render();
+      showToast(status === 'active' ? `تم تفعيل ${u.agencyName}` : `تم إيقاف ${u.agencyName}`, status === 'active' ? 'success' : 'info');
+    }
+
+    function adminExtendTrial(userId, days) {
+      const u = state.users.find(x => x.id === userId);
+      if (!u) return;
+      const base = Math.max(Date.now(), u.trialEnd || Date.now());
+      u.trialEnd = base + days * 86400000;
+      pushLog(`Super Admin: تمديد تجربة ${u.email} بـ +${days} يوم`);
+      saveState();
+      render();
+      showToast(`تمت إضافة ${days} يوم لـ ${u.agencyName}`);
+    }
+
+    function adminDeleteUser(userId) {
+      const u = state.users.find(x => x.id === userId);
+      if (!u) return;
+      if (!confirm(`هل أنت متأكد من حذف وكالة ${u.agencyName}؟`)) return;
+      state.users = state.users.filter(x => x.id !== userId);
+      pushLog(`Super Admin: حذف حساب ${u.email}`);
+      saveState();
+      render();
+      showToast('تم حذف الحساب', 'info');
+    }
+
+    function handleQuickSearch(e) {
+      e.preventDefault();
+      state.filter.city = document.getElementById('qb-city').value;
+      state.filter.category = document.getElementById('qb-cat').value;
+      navigate('fleet');
+    }
+
+    function toggleFavorite(carId) {
+      const idx = state.favorites.indexOf(carId);
+      if (idx >= 0) state.favorites.splice(idx, 1);
+      else state.favorites.push(carId);
       saveState();
       render();
     }
 
-    function changeAdminPassword(e) {
+    function handleLogin(e) {
       e.preventDefault();
-      const admin = state.users.find(u => u.role === 'superadmin');
-      admin.password = document.getElementById('new-admin-pass').value;
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const pass = document.getElementById('auth-pass').value;
+      const found = state.users.find(u => u.email.toLowerCase() === email && u.password === pass);
+      if (!found) return showToast('بيانات الدخول غير صحيحة', 'error');
+      if (found.status === 'suspended') return showToast('تم إيقاف هذا الحساب من طرف الإدارة', 'error');
+      state.currentUserEmail = found.email;
+      pushLog(`دخول: ${found.email}`);
       saveState();
-      showToast('تم تحديث كلمة مرور السوبر أدمن بنجاح');
-      e.target.reset();
+      showToast(`مرحباً ${found.agencyName || found.name}`);
+      navigate(found.role === 'superadmin' ? 'superadmin' : 'portal');
     }
 
-    // =========================================================
-    // 8. CLIENT PORTAL (TENANT DASHBOARD)
-    // =========================================================
-    function renderClientPortal() {
-      const user = getCurrentUser();
-      if (!user) { navigate('auth'); return ''; }
-      const rem = daysRemaining(user.trialEnd);
-      const isLocked = user.status === 'suspended' || rem === 0;
-      const revenue = state.bookings.reduce((s, b) => s + (b.status !== 'cancelled' ? b.total : 0), 0);
-
-      if (isLocked) {
-        const waUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent('مرحباً، أريد تجديد اشتراك وكالتي في AutoRent: ' + user.email)}`;
-        return `
-          <section class="max-w-xl mx-auto px-4 py-16 text-center">
-            <div class="bg-white dark:bg-zinc-900 border-2 border-red-500/50 rounded-3xl p-8 space-y-5 shadow-xl">
-              <div class="w-16 h-16 mx-auto rounded-2xl bg-red-500/15 text-red-500 flex items-center justify-center text-3xl"><i class="fa-solid fa-lock"></i></div>
-              <h1 class="text-2xl font-extrabold">الحساب موقوف / انتهت الفترة التجريبية</h1>
-              <p class="text-sm text-zinc-500">يرجى التواصل معنا عبر WhatsApp لتجديد الاشتراك وإعادة تفعيل لوحة التحكم الخاصة بوكالتك.</p>
-              <a href="${waUrl}" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-green-600 hover:bg-green-500 text-white font-extrabold transition">
-                <i class="fa-brands fa-whatsapp text-xl"></i> تجديد عبر WhatsApp
-              </a>
-              <div><button onclick="logout()" class="text-xs text-zinc-500 underline mt-2">${t('logout')}</button></div>
-            </div>
-          </section>
-        `;
-      }
-
-      return `
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-          <!-- Trial Banner -->
-          <div class="p-4 rounded-2xl bg-brand-500 text-zinc-950 flex flex-wrap items-center justify-between gap-3 font-bold">
-            <div><i class="fa-solid fa-clock me-2"></i>مرحباً ${user.agencyName} — متبقي <span class="ltr-nums font-extrabold">${rem} يوم</span> في الفترة التجريبية ${user.verified ? '(مفعل ✓)' : '(في انتظار التفعيل)'}</div>
-            <button onclick="logout()" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-white text-xs">${t('logout')}</button>
-          </div>
-
-          <!-- Analytics -->
-          <div class="grid grid-cols-3 gap-4 ltr-nums">
-            <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"><div class="text-xs text-zinc-500">الزيارات</div><div class="text-2xl font-extrabold">${state.visits}</div></div>
-            <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"><div class="text-xs text-zinc-500">الحجوزات</div><div class="text-2xl font-extrabold text-brand-500">${state.bookings.length}</div></div>
-            <div class="p-5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800"><div class="text-xs text-zinc-500">الأرباح التقديرية</div><div class="text-2xl font-extrabold text-green-500">${revenue} MAD</div></div>
-          </div>
-
-          <!-- Branding Settings -->
-          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6">
-            <h2 class="font-extrabold text-lg mb-4">تخصيص الهوية البصرية (White-Label)</h2>
-            <form onsubmit="saveBranding(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <input id="br-name" value="${state.branding.siteName}" placeholder="اسم الموقع" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
-              <input id="br-emoji" value="${state.branding.logoEmoji}" placeholder="رمز اللوغو (مثلاً 🚗)" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
-              <input id="br-phone" value="${state.branding.phone}" placeholder="رقم الهاتف/واتساب" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm ltr-nums" />
-              <button type="submit" class="py-2 rounded-xl bg-brand-500 text-zinc-950 font-extrabold text-sm">حفظ التغييرات</button>
-            </form>
-          </div>
-
-          <!-- Bookings Management -->
-          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden">
-            <div class="p-5 border-b border-zinc-200 dark:border-zinc-800 font-extrabold">إدارة الحجوزات وطباعة A4</div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm">
-                <thead class="bg-zinc-100 dark:bg-zinc-950 text-xs text-zinc-500">
-                  <tr>
-                    <th class="p-3 text-start">ID</th>
-                    <th class="p-3 text-start">الزبون</th>
-                    <th class="p-3 text-start">السيارة</th>
-                    <th class="p-3 text-start">المبلغ</th>
-                    <th class="p-3 text-start">الحالة</th>
-                    <th class="p-3 text-start">إجراء</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
-                  ${state.bookings.map(b => `
-                    <tr>
-                      <td class="p-3 ltr-nums font-bold">${b.id}</td>
-                      <td class="p-3">${b.customerName}<div class="text-xs text-zinc-500 ltr-nums">${b.customerPhone}</div></td>
-                      <td class="p-3">${b.carLabel}</td>
-                      <td class="p-3 ltr-nums font-bold">${b.total} MAD</td>
-                      <td class="p-3">${b.status}</td>
-                      <td class="p-3 flex gap-1.5">
-                        <button onclick="printInvoice('${b.id}')" class="px-2.5 py-1 rounded-lg bg-brand-500 text-zinc-950 text-xs font-bold"><i class="fa-solid fa-print me-1"></i>A4</button>
-                        <button onclick="updateBookingStatus('${b.id}','confirmed')" class="px-2.5 py-1 rounded-lg bg-green-600 text-white text-xs font-bold">تأكيد</button>
-                        <button onclick="updateBookingStatus('${b.id}','cancelled')" class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-xs font-bold">إلغاء</button>
-                      </td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Add Car (CRUD) -->
-          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6">
-            <h2 class="font-extrabold text-lg mb-4">إضافة سيارة جديدة للأسطول</h2>
-            <form onsubmit="addCar(event)" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
-              <input id="nc-make" required placeholder="الماركة (مثال: Kia)" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
-              <input id="nc-model" required placeholder="الموديل (مثال: Picanto)" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
-              <select id="nc-cat" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm">
-                <option value="economique">Economique</option>
-                <option value="suv">SUV</option>
-                <option value="berline">Berline</option>
-                <option value="luxe">Luxe</option>
-                <option value="utilitaire">Utilitaire</option>
-              </select>
-              <input id="nc-price" type="number" required placeholder="السعر/اليوم (MAD)" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm ltr-nums" />
-              <button type="submit" class="py-2 rounded-xl bg-brand-500 text-zinc-950 font-extrabold text-sm">إضافة السيارة</button>
-            </form>
-          </div>
-        </section>
-      `;
-    }
-
-    function saveBranding(e) {
+    function handleRegister(e) {
       e.preventDefault();
-      state.branding.siteName = document.getElementById('br-name').value.trim() || 'AutoRent';
-      state.branding.logoEmoji = document.getElementById('br-emoji').value.trim();
-      state.branding.phone = document.getElementById('br-phone').value.trim() || '+212 6 00 00 00 00';
+      const name = document.getElementById('auth-name').value.trim();
+      const agencyName = document.getElementById('auth-agency').value.trim();
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-pass').value;
+      if (state.users.some(u => u.email.toLowerCase() === email)) return showToast('هذا البريد مسجل مسبقاً', 'error');
+      const newUser = {
+        id: 'u-' + Date.now(),
+        email, password, name, agencyName,
+        role: 'client', status: 'trial', verified: true,
+        trialEnd: Date.now() + 14 * 86400000
+      };
+      state.users.push(newUser);
+      state.currentUserEmail = email;
+      state.branding.siteName = agencyName;
+      state.branding.email = email;
+      pushLog(`تسجيل وكالة جديدة: ${agencyName} (${email})`);
+      saveState();
+      showToast('تم إنشاء حساب الوكالة (14 يوماً مجانية)');
+      navigate('portal');
+    }
+
+    function logout() {
+      pushLog(`خروج: ${state.currentUserEmail}`);
+      state.currentUserEmail = null;
+      saveState();
+      navigate('home');
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.branding.logoImg = ev.target.result;
+        saveState();
+        applyThemeAndLang();
+        render();
+        showToast('تم تحميل اللوغو التجريبي');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveAgencySettings(e) {
+      e.preventDefault();
+      state.branding.siteName = document.getElementById('set-name').value.trim() || 'AutoRent';
+      state.branding.email = document.getElementById('set-email').value.trim() || SUPER_ADMIN_EMAIL;
+      state.branding.phone = document.getElementById('set-phone').value.trim() || '+212 6 00 00 00 00';
+      state.branding.waMsg = document.getElementById('set-wa-msg').value.trim() || '';
+      pushLog(`تحديث إعدادات الوكالة: ${state.branding.siteName}`);
       saveState();
       applyThemeAndLang();
-      showToast('تم حفظ الهوية البصرية بنجاح');
+      render();
+      showToast('تم حفظ إعدادات الوكالة وتطبيقها على الموقع');
+    }
+
+    function handleNewCarPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        draftNewCarImg = ev.target.result;
+        render();
+        showToast('تم اختيار صورة السيارة الجديدة');
+      };
+      reader.readAsDataURL(file);
     }
 
     function addCar(e) {
       e.preventDefault();
-      const make = document.getElementById('nc-make').value.trim();
-      const model = document.getElementById('nc-model').value.trim();
-      const price = Number(document.getElementById('nc-price').value);
-      state.cars.unshift({
+      const urlVal = document.getElementById('car-img-url').value.trim();
+      const car = {
         id: 'c-' + Date.now(),
-        make, model,
-        category: document.getElementById('nc-cat').value,
-        price, deposit: 5000, transmission: 'Manual', fuel: 'Diesel', seats: 5, rating: 5.0,
-        city: 'casablanca',
-        img: `https://placehold.co/640x360/18181b/facc15?text=${encodeURIComponent(make + ' ' + model)}`
-      });
+        make: document.getElementById('car-make').value.trim(),
+        model: document.getElementById('car-model').value.trim(),
+        category: document.getElementById('car-cat').value,
+        city: document.getElementById('car-city').value,
+        price: Number(document.getElementById('car-price').value) || 300,
+        deposit: Number(document.getElementById('car-deposit').value) || 4500,
+        transmission: document.getElementById('car-trans').value,
+        fuel: document.getElementById('car-fuel').value,
+        seats: Number(document.getElementById('car-seats').value) || 5,
+        rating: Number(document.getElementById('car-rating').value) || 4.8,
+        img: draftNewCarImg || urlVal || 'https://placehold.co/640x360/18181b/facc15?text=AutoRent+Car'
+      };
+      state.cars.unshift(car);
+      draftNewCarImg = '';
+      pushLog(`إضافة سيارة: ${car.make} ${car.model}`);
       saveState();
-      showToast('تمت إضافة السيارة للأسطول');
-      e.target.reset();
+      render();
+      showToast('تمت إضافة السيارة بنجاح');
     }
 
-    function updateBookingStatus(id, status) {
-      const b = state.bookings.find(x => x.id === id);
-      if (b) { b.status = status; saveState(); render(); showToast('تم تحديث حالة الحجز'); }
-    }
-
-    // =========================================================
-    // 9. BOOKING MODAL, GUIDE & A4 PRINT
-    // =========================================================
-    function closeModal() {
-      document.getElementById('modal-container').innerHTML = '';
-    }
-
-    function openGuideModal() {
-      document.getElementById('modal-container').innerHTML = `
-        <div class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()">
-          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl max-w-lg w-full p-6 space-y-4">
+    function openEditCarModal(carId) {
+      const car = state.cars.find(c => c.id === carId);
+      if (!car) return;
+      draftEditCarImg = car.img || '';
+      const modal = document.getElementById('modal-container');
+      modal.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-xl w-full p-6 space-y-4 my-8">
             <div class="flex items-center justify-between">
-              <h2 class="text-xl font-extrabold">كيف تعمل منصة AutoRent؟</h2>
-              <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800"><i class="fa-solid fa-xmark"></i></button>
+              <h3 class="font-extrabold text-lg">تعديل تفاصيل السيارة: ${car.make} ${car.model}</h3>
+              <button onclick="closeModal()" class="text-zinc-500 hover:text-red-500"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
-            <ol class="list-decimal list-inside space-y-2 text-sm text-zinc-600 dark:text-zinc-300">
-              <li><b>للزبناء:</b> اختر المدينة والسيارة، أضف الخيارات (GPS، تأمين...) واستعمل كود <code>AUTORENT10</code>.</li>
-              <li><b>للوكالات:</b> سجل حساباً جديداً (أو عبر Google) لتحصل على 14 يوماً مجانية.</li>
-              <li><b>للسوبر أدمن:</b> ادخل بـ <code>${SUPER_ADMIN_EMAIL}</code> وكلمة المرور <code>12345</code> للتحكم في جميع الحسابات.</li>
-            </ol>
-            <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-brand-500 text-zinc-950 font-extrabold">فهمت</button>
+            <form onsubmit="saveEditedCar(event, '${car.id}')" class="grid sm:grid-cols-2 gap-3 text-sm">
+              <div>
+                <label class="text-xs font-bold text-zinc-500">الماركة</label>
+                <input id="edit-make" required value="${car.make}" class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-zinc-500">الموديل</label>
+                <input id="edit-model" required value="${car.model}" class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-zinc-500">الفئة</label>
+                <select id="edit-cat" class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                  <option value="economique" ${car.category==='economique'?'selected':''}>اقتصادية</option>
+                  <option value="suv" ${car.category==='suv'?'selected':''}>SUV</option>
+                  <option value="berline" ${car.category==='berline'?'selected':''}>برلين</option>
+                  <option value="luxe" ${car.category==='luxe'?'selected':''}>فاخرة</option>
+                  <option value="utilitaire" ${car.category==='utilitaire'?'selected':''}>نفعية</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-bold text-zinc-500">المدينة</label>
+                <select id="edit-city" class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                  ${state.cities.map(c => `<option value="${c.id}" ${car.city===c.id?'selected':''}>${c.name.ar}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-bold text-zinc-500">الثمن / يوم (MAD)</label>
+                <input id="edit-price" type="number" required value="${car.price}" class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 ltr-nums" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-zinc-500">الضمان (MAD)</label>
+                <input id="edit-deposit" type="number" required value="${car.deposit}" class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 ltr-nums" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-zinc-500">ناقل الحركة</label>
+                <select id="edit-trans" class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                  <option value="Manual" ${car.transmission==='Manual'?'selected':''}>Manual</option>
+                  <option value="Auto" ${car.transmission==='Auto'?'selected':''}>Auto</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-bold text-zinc-500">الوقود</label>
+                <select id="edit-fuel" class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                  <option value="Diesel" ${car.fuel==='Diesel'?'selected':''}>Diesel</option>
+                  <option value="Petrol" ${car.fuel==='Petrol'?'selected':''}>Petrol</option>
+                  <option value="Hybrid" ${car.fuel==='Hybrid'?'selected':''}>Hybrid</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-bold text-zinc-500">المقاعد</label>
+                <input id="edit-seats" type="number" min="1" max="12" value="${car.seats}" class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 ltr-nums" />
+              </div>
+              <div>
+                <label class="text-xs font-bold text-zinc-500">التقييم</label>
+                <input id="edit-rating" type="number" step="0.1" min="1" max="5" value="${car.rating}" class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 ltr-nums" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-xs font-bold text-zinc-500">رابط صورة (اختياري)</label>
+                <input id="edit-img-url" value="${car.img && !car.img.startsWith('data:') ? car.img : ''}" placeholder="https://..." class="w-full mt-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800" />
+              </div>
+              <div class="sm:col-span-2 flex items-center gap-3">
+                <img id="edit-img-preview" src="${car.img || FALLBACK_CAR_SVG}" onerror="this.src='${FALLBACK_CAR_SVG}'" class="w-24 h-16 object-cover rounded-xl border border-zinc-700" />
+                <div class="flex-1">
+                  <label class="text-xs font-bold text-zinc-500 block mb-1">رفع صورة جديدة من الجهاز</label>
+                  <input type="file" accept="image/*" onchange="handleEditCarPhoto(event)" class="w-full px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-xs" />
+                </div>
+              </div>
+              <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl bg-zinc-200 dark:bg-zinc-800 font-bold">إلغاء</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-400 text-zinc-950 font-extrabold">حفظ التعديلات</button>
+              </div>
+            </form>
           </div>
         </div>
       `;
+    }
+
+    function handleEditCarPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        draftEditCarImg = ev.target.result;
+        const prev = document.getElementById('edit-img-preview');
+        if (prev) prev.src = draftEditCarImg;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveEditedCar(e, carId) {
+      e.preventDefault();
+      const idx = state.cars.findIndex(c => c.id === carId);
+      if (idx < 0) return;
+      const urlVal = document.getElementById('edit-img-url').value.trim();
+      const updated = {
+        ...state.cars[idx],
+        make: document.getElementById('edit-make').value.trim(),
+        model: document.getElementById('edit-model').value.trim(),
+        category: document.getElementById('edit-cat').value,
+        city: document.getElementById('edit-city').value,
+        price: Number(document.getElementById('edit-price').value) || 300,
+        deposit: Number(document.getElementById('edit-deposit').value) || 4500,
+        transmission: document.getElementById('edit-trans').value,
+        fuel: document.getElementById('edit-fuel').value,
+        seats: Number(document.getElementById('edit-seats').value) || 5,
+        rating: Number(document.getElementById('edit-rating').value) || 4.8,
+        img: draftEditCarImg || urlVal || state.cars[idx].img || FALLBACK_CAR_SVG
+      };
+      state.cars[idx] = updated;
+      draftEditCarImg = '';
+      pushLog(`تعديل تفاصيل السيارة: ${updated.make} ${updated.model}`);
+      saveState();
+      closeModal();
+      render();
+      showToast('تم حفظ تعديلات السيارة');
+    }
+
+    function deleteCar(id) {
+      state.cars = state.cars.filter(c => c.id !== id);
+      pushLog(`حذف سيارة: ${id}`);
+      saveState();
+      render();
+      showToast('تم حذف السيارة', 'info');
     }
 
     function openBookingModal(carId) {
       const car = state.cars.find(c => c.id === carId);
       if (!car) return;
-      document.getElementById('modal-container').innerHTML = `
-        <div class="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto" onclick="if(event.target===this)closeModal()">
-          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-3xl max-w-xl w-full p-6 space-y-4 my-8">
+      const modal = document.getElementById('modal-container');
+      modal.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-6 space-y-4">
             <div class="flex items-center justify-between">
-              <h2 class="text-xl font-extrabold">${car.make} ${car.model}</h2>
-              <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800"><i class="fa-solid fa-xmark"></i></button>
+              <h3 class="font-extrabold text-lg">${car.make} ${car.model}</h3>
+              <button onclick="closeModal()" class="text-zinc-500 hover:text-red-500"><i class="fa-solid fa-xmark text-xl"></i></button>
             </div>
-            <form onsubmit="submitBooking(event, '${car.id}')" class="space-y-3 text-sm">
-              <div class="grid sm:grid-cols-2 gap-3">
-                <input id="bk-name" required placeholder="الاسم الكامل" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800" />
-                <input id="bk-phone" required placeholder="+212 6..." class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 ltr-nums" />
-              </div>
-              <div class="grid sm:grid-cols-2 gap-3">
-                <input id="bk-email" type="email" required placeholder="البريد الإلكتروني" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800" />
-                <input id="bk-age" type="number" min="21" required value="25" placeholder="العمر (21+)" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 ltr-nums" />
-              </div>
-              <div class="grid sm:grid-cols-2 gap-3">
-                <select id="bk-pickup" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
-                  ${state.cities.map(c => `<option value="${c.id}" ${c.id===car.city?'selected':''}>استلام: ${c.name[state.lang]}</option>`).join('')}
-                </select>
-                <select id="bk-return" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
-                  ${state.cities.map(c => `<option value="${c.id}" ${c.id===car.city?'selected':''}>إرجاع: ${c.name[state.lang]} (+150 MAD إن اختلف)</option>`).join('')}
-                </select>
-              </div>
-              <div class="grid sm:grid-cols-2 gap-3">
-                <input id="bk-start" type="date" required value="2026-12-30" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 ltr-nums" />
-                <input id="bk-end" type="date" required value="2027-01-02" class="px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 ltr-nums" />
-              </div>
-              <div class="flex flex-wrap gap-2 pt-1">
-                ${ADDONS.map(a => `
-                  <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-xs cursor-pointer">
-                    <input type="checkbox" name="addon" value="${a.id}" data-price="${a.price}" />
-                    <span>${a.label[state.lang]} (+${a.price} MAD/j)</span>
-                  </label>
-                `).join('')}
-              </div>
-              <input id="bk-promo" placeholder="كود الخصم (AUTORENT10 أو BIENVENUE)" class="w-full px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800" />
-              <button type="submit" class="w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-zinc-950 font-extrabold transition">تأكيد الحجز</button>
+            <form onsubmit="confirmBooking(event, '${car.id}')" class="space-y-3">
+              <input id="bk-name" required placeholder="الاسم الكامل" class="w-full px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm" />
+              <input id="bk-phone" required placeholder="+2126..." class="w-full px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm ltr-nums" />
+              <input id="bk-days" type="number" min="1" value="3" required class="w-full px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 text-sm ltr-nums" />
+              <button type="submit" class="w-full py-3 rounded-xl bg-brand-500 text-zinc-950 font-extrabold">تأكيد الحجز</button>
             </form>
           </div>
         </div>
       `;
     }
 
-    function submitBooking(e, carId) {
+    function confirmBooking(e, carId) {
       e.preventDefault();
       const car = state.cars.find(c => c.id === carId);
-      const start = new Date(document.getElementById('bk-start').value);
-      const end = new Date(document.getElementById('bk-end').value);
-      const days = Math.max(1, Math.ceil((end - start) / 86400000));
-      const pickupCity = document.getElementById('bk-pickup').value;
-      const returnCity = document.getElementById('bk-return').value;
-      const oneWayFee = pickupCity !== returnCity ? 150 : 0;
-
-      const selectedAddons = Array.from(document.querySelectorAll('input[name="addon"]:checked'));
-      const addonsPerDay = selectedAddons.reduce((s, el) => s + Number(el.dataset.price), 0);
-
-      let total = days * (car.price + addonsPerDay) + oneWayFee;
-      const promo = document.getElementById('bk-promo').value.trim().toUpperCase();
-      if (promo === 'AUTORENT10') total = Math.round(total * 0.9);
-      if (promo === 'BIENVENUE') total = Math.max(0, total - 100);
-
-      const booking = {
+      const days = Number(document.getElementById('bk-days').value) || 1;
+      const bk = {
         id: 'BK-' + Math.floor(1000 + Math.random() * 9000),
-        carId: car.id,
+        carId,
         carLabel: `${car.make} ${car.model}`,
         customerName: document.getElementById('bk-name').value.trim(),
-        customerEmail: document.getElementById('bk-email').value.trim(),
+        customerEmail: '',
         customerPhone: document.getElementById('bk-phone').value.trim(),
-        pickupCity, returnCity,
-        pickupDate: document.getElementById('bk-start').value,
-        returnDate: document.getElementById('bk-end').value,
-        days, total,
+        pickupCity: car.city,
+        returnCity: car.city,
+        pickupDate: new Date().toISOString().slice(0, 10),
+        returnDate: '',
+        days,
+        total: days * car.price,
         status: 'confirmed',
-        addons: selectedAddons.map(a => a.value)
+        addons: []
       };
-      state.bookings.unshift(booking);
+      state.bookings.unshift(bk);
+      pushLog(`حجز جديد ${bk.id}: ${bk.carLabel} (${bk.total} MAD)`);
       saveState();
       closeModal();
-      showToast(`تم تأكيد الحجز ${booking.id} — المبلغ: ${total} MAD`);
-      printInvoice(booking.id);
+      showToast(`تم تأكيد الحجز ${bk.id}`);
     }
 
-    function printInvoice(bookingId) {
-      const b = state.bookings.find(x => x.id === bookingId);
-      if (!b) return;
-      const area = document.getElementById('print-area');
-      area.innerHTML = `
-        <div style="font-family: sans-serif; max-width: 720px; margin: 0 auto; direction: rtl;">
-          <div style="display:flex; justify-content:space-between; border-bottom:3px solid #FACC15; padding-bottom:16px; margin-bottom:24px;">
-            <div><h1 style="margin:0; font-size:28px;">${state.branding.siteName}</h1><p style="margin:4px 0; color:#555;">عقد وفاتورة كراء سيارة (A4)</p></div>
-            <div style="text-align:left;"><div style="font-weight:bold;">رقم الحجز: ${b.id}</div><div>التاريخ: ${b.pickupDate}</div></div>
-          </div>
-          <p><b>الزبون:</b> ${b.customerName} (${b.customerPhone})</p>
-          <p><b>السيارة:</b> ${b.carLabel}</p>
-          <p><b>الفترة:</b> من ${b.pickupDate} إلى ${b.returnDate} (${b.days} أيام)</p>
-          <p><b>الاستلام / الإرجاع:</b> ${b.pickupCity} → ${b.returnCity}</p>
-          <div style="margin-top:24px; padding:16px; background:#f4f4f5; border-radius:8px; font-size:20px; font-weight:bold;">
-            المبلغ الإجمالي: ${b.total} MAD
-          </div>
-          <div style="margin-top:60px; display:flex; justify-content:space-between;">
-            <div>توقيع الوكالة: _______________</div>
-            <div>توقيع الزبون: _______________</div>
+    function openGuideModal() {
+      const modal = document.getElementById('modal-container');
+      modal.innerHTML = `
+        <div class="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-lg">${t('nav_guide')}</h3>
+              <button onclick="closeModal()" class="text-zinc-500 hover:text-red-500"><i class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <ol class="list-decimal list-inside space-y-2 text-sm text-zinc-600 dark:text-zinc-300">
+              <li>تصفح الأسطول واحجز مباشرة عبر نموذج الحجز.</li>
+              <li>سجل وكالتك لفترة تجريبية 14 يوماً.</li>
+              <li>عدّل اسم الوكالة، اللوغو، الجيمايل، والواتساب من لوحة التحكم.</li>
+              <li>أضف سياراتك، ارفع صورها، وعدّل كل تفاصيلها واطبع فواتير A4.</li>
+            </ol>
           </div>
         </div>
       `;
-      area.classList.remove('hidden');
-      window.print();
-      setTimeout(() => area.classList.add('hidden'), 500);
     }
 
-    // Boot
-    window.addEventListener('DOMContentLoaded', () => {
-      state.visits = (state.visits || 0) + 1;
-      saveState();
-      render();
-    });
+    function printInvoice(bkId) {
+      const bk = state.bookings.find(b => b.id === bkId);
+      if (!bk) return;
+      const area = document.getElementById('print-area');
+      area.innerHTML = `
+        <h1 style="font-size:24px;font-weight:800;">${state.branding.siteName} — Invoice ${bk.id}</h1>
+        <p>Customer: ${bk.customerName} (${bk.customerPhone})</p>
+        <p>Car: ${bk.carLabel} — ${bk.days} days</p>
+        <p>Total: <b>${bk.total} MAD</b></p>
+      `;
+      area.classList.remove('hidden');
+      window.print();
+      area.classList.add('hidden');
+    }
+
+    function closeModal() { document.getElementById('modal-container').innerHTML = ''; }
+
+    render();
   </script>
 </body>
 </html>
